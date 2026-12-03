@@ -1,10 +1,10 @@
 cask "fanpilot" do
-  version "0.4.0"
-  sha256 "0eb95fceb0364335514dfbf2c8461abc18e7d0c8f4a4272d46a6bd0f93301d95"
+  version "0.5.1"
+  sha256 "62265aa999ea38ac1042ba1c8bd68ddf19e3ad813c3f2190732d35f88d6b20c0"
 
   url "https://github.com/NightSpec/fanpilot-app/releases/download/v#{version}/FanPilot-#{version}.dmg"
   name "FanPilot"
-  desc "Menu bar fan control for Apple Silicon Macs, with safety limits"
+  desc "Menu bar fan control for Macs, with safety limits"
   homepage "https://github.com/NightSpec/fanpilot-app"
 
   livecheck do
@@ -12,7 +12,7 @@ cask "fanpilot" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
+  conflicts_with cask: "fanpilot@beta"
   depends_on macos: :ventura
 
   app "FanPilot.app"
@@ -26,8 +26,16 @@ cask "fanpilot" do
   ]
 
   caveats <<~EOS
-    Open FanPilot and press "Turn on" once: macOS asks you to allow its helper
-    in System Settings > General > Login Items.
+    First launch (FanPilot is not notarized by Apple yet):
+      1. Open FanPilot. If macOS says it can't verify it, click Done, then open
+         System Settings > Privacy & Security and click "Open Anyway":
+           open "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension"
+      2. In the FanPilot panel press "Turn on" and allow FanPilot under
+         Login Items > Allow in the Background. FanPilot shows a guide for this.
     Before uninstalling, switch off Fan control at the bottom of the panel.
+
+    Primera vez: abre FanPilot; si macOS no la deja abrir, ve a Ajustes del Sistema >
+    Privacidad y seguridad y pulsa "Abrir igualmente" (comando de arriba). Después pulsa
+    "Activar" en el panel y sigue la guía. Antes de desinstalar, apaga "Control de ventiladores".
   EOS
 end
