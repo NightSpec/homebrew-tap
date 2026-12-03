@@ -1,6 +1,6 @@
 cask "fanpilot@beta" do
-  version "0.5.2"
-  sha256 "49d503411dce72de165f6a9546f1f3398acc9c7f861ba275f18c22cd1e173ddc"
+  version "0.6.0"
+  sha256 "de7c54c870aed3cfe6bfd91814cc27a358fd0a7677ba5ae31e53aa7640d08064"
 
   url "https://github.com/NightSpec/fanpilot-app/releases/download/v#{version}/FanPilot-#{version}.dmg"
   name "FanPilot (beta)"
@@ -10,6 +10,8 @@ cask "fanpilot@beta" do
   conflicts_with cask: "fanpilot"
 
   depends_on macos: :ventura
+  # FanPilot updates itself (Sparkle, signed updates); `brew upgrade` leaves it alone.
+  auto_updates true
 
   app "FanPilot.app"
 
@@ -18,6 +20,8 @@ cask "fanpilot@beta" do
 
   zap trash: [
     "/Library/Application Support/FanPilot",
+    "~/Library/Caches/com.fanpilot.app",
+    "~/Library/HTTPStorages/com.fanpilot.app",
     "~/Library/Preferences/com.fanpilot.app.plist",
   ]
 
