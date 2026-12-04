@@ -9,7 +9,7 @@ cask "fanpilot@beta" do
 
   conflicts_with cask: "fanpilot"
 
-  depends_on macos: :ventura
+  depends_on macos: ">= :ventura"
   # FanPilot updates itself (Sparkle, signed updates); `brew upgrade` leaves it alone.
   auto_updates true
 
