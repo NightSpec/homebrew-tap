@@ -1,6 +1,6 @@
 cask "fanpilot" do
-  version "0.6.1"
-  sha256 "76e83d3ac6a6e970e35d15c589e8ce162a142a8955fb70eb42a72b698a6cbf23"
+  version "0.6.2"
+  sha256 "343b86eaf41b9f84178a6c80daf324a32c275672f5173c5c886a56a8263dc8a1"
 
   url "https://github.com/NightSpec/fanpilot-app/releases/download/v#{version}/FanPilot-#{version}.dmg"
   name "FanPilot"
