@@ -1,6 +1,6 @@
 cask "microspace" do
-  version "0.1.1"
-  sha256 "51f689d6c6c17f95f91e2b011f3c9b8dc7172eab747aac04353935ec50491d14"
+  version "0.2.0"
+  sha256 "4ef9924fdc26e1a6e117ea597c1612b98993e0c6f27d627ef600feaa4c5a4206"
 
   url "https://github.com/NightSpec/microspace-app/releases/download/v#{version}/Microspace-#{version}.dmg"
   name "Microspace"
